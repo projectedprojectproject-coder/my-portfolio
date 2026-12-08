@@ -1,6 +1,7 @@
 import { useMediaList } from "../lib/useMediaList";
 import { useSectionTitles } from "../lib/useSectionTitles";
 import { mediaPublicUrl, guessMediaKind, looksLikeFileName } from "../lib/media";
+import { optimized } from "../lib/optimizedImage";
 
 export default function Media() {
   const items = useMediaList();
@@ -32,7 +33,7 @@ export default function Media() {
                   <figure className="media-item" key={m.path}>
                     <div className="media-preview">
                       {kind === "image" && (
-                        <img src={url} alt={alt} loading="lazy" />
+                        <img src={optimized(url)} alt={alt} loading="lazy" />
                       )}
                       {kind === "video" && (
                         <video src={url} controls preload="metadata" />

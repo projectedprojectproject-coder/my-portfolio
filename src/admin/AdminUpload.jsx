@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase, MEDIA_BUCKET, MEDIA_TABLE } from "../lib/supabaseClient";
+import { compressImage } from "../lib/compressImage";
 
 function publicUrl(path) {
   return supabase.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
@@ -163,7 +164,8 @@ export default function AdminUpload() {
     setNotice(null);
 
     const results = [];
-    for (const file of files) {
+    for (const picked of files) {
+      const file = await compressImage(picked); // 큰 사진은 올리기 전에 줄인다 (영상·오디오는 그대로)
       const safeName = file.name.replace(/[^\w.-]+/g, "_");
       const path = `${Date.now()}-${safeName}`;
       const { error } = await supabase.storage

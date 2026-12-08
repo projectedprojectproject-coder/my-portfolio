@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase, MEDIA_BUCKET, HERO_TABLE } from "../lib/supabaseClient";
+import { compressImage } from "../lib/compressImage";
 
 export default function AdminHero() {
   const [loading, setLoading] = useState(true);
@@ -56,10 +57,11 @@ export default function AdminHero() {
     setNotice("저장됨 — 홈 화면에 반영됩니다");
   }
 
-  async function onPhotoFile(file) {
-    if (!file) return;
+  async function onPhotoFile(picked) {
+    if (!picked) return;
     setUploading(true);
     setError(null);
+    const file = await compressImage(picked); // 큰 사진은 올리기 전에 줄인다
     const safeName = file.name.replace(/[^\w.-]+/g, "_");
     const path = `hero-${Date.now()}-${safeName}`;
     const { error } = await supabase.storage

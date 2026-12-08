@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { profile } from "../data";
 import { useHero } from "../lib/useHero";
+import { optimized } from "../lib/optimizedImage";
 
 export default function Hero() {
   const hero = useHero();
@@ -11,7 +12,7 @@ export default function Hero() {
   const headlineLines = headlineText.split("\n").filter((l) => l.trim());
   const subtitle = useFallback ? profile.nameEn : hero.subtitle || profile.nameEn;
   const body = useFallback ? profile.heroDesc : hero.body || profile.heroDesc;
-  const photoUrl = useFallback ? null : hero.photo_url;
+  const photoUrl = useFallback ? null : optimized(hero.photo_url);
   const layout = useFallback ? "side" : hero.layout || "side";
   const isFullPhoto = layout === "full" && Boolean(photoUrl);
 

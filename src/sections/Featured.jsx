@@ -1,6 +1,7 @@
 import { useFeaturedList } from "../lib/useFeaturedList";
 import { useSectionTitles } from "../lib/useSectionTitles";
 import { splitTitleCaption } from "../lib/splitTitleCaption";
+import { optimized } from "../lib/optimizedImage";
 
 export default function Featured() {
   const items = useFeaturedList();
@@ -27,7 +28,7 @@ export default function Featured() {
                   key={item.id}
                   style={
                     item.photo_url
-                      ? { backgroundImage: `url(${item.photo_url})` }
+                      ? { backgroundImage: `url(${optimized(item.photo_url)})` }
                       : undefined
                   }
                 >

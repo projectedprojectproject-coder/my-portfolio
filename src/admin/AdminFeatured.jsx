@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase, MEDIA_BUCKET, FEATURED_TABLE } from "../lib/supabaseClient";
+import { compressImage } from "../lib/compressImage";
 
 function FeaturedEditor({ item, onSaved, onCancel }) {
   const [photoUrl, setPhotoUrl] = useState(item?.photo_url || "");
@@ -10,10 +11,11 @@ function FeaturedEditor({ item, onSaved, onCancel }) {
   const [error, setError] = useState(null);
   const fileRef = useRef(null);
 
-  async function onPhotoFile(file) {
-    if (!file) return;
+  async function onPhotoFile(picked) {
+    if (!picked) return;
     setUploading(true);
     setError(null);
+    const file = await compressImage(picked); // 큰 사진은 올리기 전에 줄인다
     const safeName = file.name.replace(/[^\w.-]+/g, "_");
     const path = `featured-${Date.now()}-${safeName}`;
     const { error } = await supabase.storage

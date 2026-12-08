@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { splitTitleCaption } from "../lib/splitTitleCaption";
+import { optimized } from "../lib/optimizedImage";
 
 // 관리자 블록 에디터로 만든 블록 배열을 렌더링.
 // 블록 타입 3가지: text(원문 그대로 여러 문단), note(강조 메모 박스),
@@ -31,7 +32,7 @@ export default function BlockContent({ blocks, textClassName }) {
 
   blocks.forEach((b, i) => {
     if (b.type === "image" && b.url) {
-      const img = <img src={b.url} alt={b.caption || ""} loading="lazy" />;
+      const img = <img src={optimized(b.url)} alt={b.caption || ""} loading="lazy" />;
       nodes.push(
         <figure className={`block-image align-${b.align || "center"}`} key={`img-${i}`}>
           {b.link ? (
@@ -54,7 +55,7 @@ export default function BlockContent({ blocks, textClassName }) {
           className={`block-thumb align-${b.align || "center"}`}
           href={b.link || "#top"}
           key={`thumb-${i}`}
-          style={b.url ? { backgroundImage: `url(${b.url})` } : undefined}
+          style={b.url ? { backgroundImage: `url(${optimized(b.url)})` } : undefined}
         >
           <span className="block-thumb-text">
             {title && <span className="block-thumb-title">{title}</span>}
